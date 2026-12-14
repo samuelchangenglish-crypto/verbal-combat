@@ -101,6 +101,10 @@ body.in-battle #topBtns{display:none}
 .panel-head{display:flex;align-items:center;gap:14px;margin-bottom:12px;flex-wrap:wrap}
 .panel-head .en{font-family:var(--f-title);font-style:italic;font-size:clamp(26px,2.2vw,40px);color:var(--gold);letter-spacing:.04em}
 .ph-bi{display:flex;flex-direction:column;line-height:1.05}
+/* page titles: Chinese centred under the English (letter-spacing adds space after the last letter, so trim it) */
+.page-title .ph-bi{align-items:center;text-align:center}
+.page-title .ph-bi .en{margin-right:-.1em}
+.page-title .ph-bi .zh{margin-right:-.22em}
 .panel-head .zh{font-family:var(--f-zh);font-size:clamp(14px,1.1vw,19px);font-weight:400;color:#d8d0ea}
 .panel-head .right{margin-left:auto}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -193,8 +197,21 @@ body.in-battle #topBtns{display:none}
 .group h4 .bi-zh{color:var(--dim);font-size:.7em}
 .note{font-size:clamp(13px,1vw,17px);color:var(--dim);margin-top:6px;line-height:1.45}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mode-row{grid-template-columns:auto 1fr}
+.opt-row{display:flex;flex-wrap:wrap;gap:4px clamp(10px,1.2vw,22px)}
+.opt-row .seg{gap:6px}
+.opt-row .seg button{padding-left:.65em;padding-right:.65em}
+.opt-row .group{flex:0 0 auto}
+.cpu-group{transition:opacity .2s}
+.cpu-group.off{opacity:.35;pointer-events:none;filter:grayscale(.6)}
+.lvl-range{font-size:.62em;color:var(--dim);font-weight:700;margin-left:.4em}
+.cpu-seg{flex-wrap:nowrap}
+.cpu-seg button{flex:1;padding-left:.6em;padding-right:.6em;white-space:nowrap}
 .stepper{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);padding:4px 8px;clip-path:var(--slant);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .stepper.on{box-shadow:inset 0 0 0 2px var(--gold)}
+/* Battle Prep controls: rounded rectangles instead of slanted parallelograms */
+.tab,.seg button,.lt-btn,.stepper{clip-path:none;border-radius:10px}
+.lt-btn{border-radius:8px}
 .stepper button{width:34px;height:34px;border:none;background:rgba(255,255,255,.12);font-size:24px;font-weight:900;cursor:pointer;border-radius:6px}
 .stepper input{width:3.2em;text-align:center;font-size:clamp(18px,1.5vw,26px);font-weight:900;background:transparent;border:none;color:#fff}
 .stepper span{font-weight:800;color:var(--dim);font-size:15px}
@@ -298,6 +315,14 @@ input[type=file]{display:none}
 .name-input{flex:1;min-width:0;font-size:clamp(16px,1.3vw,22px);font-weight:700;padding:8px 12px;border:none;background:rgba(0,0,0,.4);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .name-input::placeholder{color:#8f89a8}
 .name-input:focus{outline:2px solid var(--gold)}
+.cpu-tag{display:none;flex:1;align-items:center;padding:6px 12px;font-weight:900;font-size:clamp(14px,1.1vw,19px);color:#bfe0ff;background:rgba(20,60,120,.45);box-shadow:inset 0 0 0 1px rgba(127,192,255,.5);line-height:1.2}
+.sel-panel.cpu .cpu-tag{display:flex}
+.sel-panel.cpu .name-input,.sel-panel.cpu [id^=ready],.sel-panel.cpu .sel-keys{display:none}
+.qp.cpu .qp-opts{pointer-events:none}
+.qp-think{display:none;margin-left:auto;font-weight:800;font-size:14px;color:#bfe0ff}
+.qp.cpu.thinking .qp-think{display:inline}
+.qp-think i{display:inline-block;animation:thinkDot 1s infinite}.qp-think i:nth-child(2){animation-delay:.2s}.qp-think i:nth-child(3){animation-delay:.4s}
+@keyframes thinkDot{0%,60%,100%{opacity:.2}30%{opacity:1}}
 .sel-keys{font-size:clamp(12px,.95vw,15px);color:var(--dim);text-align:center}
 .sel-panel.is-ready::after{content:'READY!';position:absolute;top:30%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);font-family:var(--f-title);font-size:clamp(60px,7vw,120px);
   color:var(--gold);-webkit-text-stroke:3px #000;text-shadow:0 0 30px rgba(245,197,66,.8);pointer-events:none;animation:stamp .35s cubic-bezier(.2,1.6,.4,1);z-index:5}
@@ -641,9 +666,9 @@ img.portrait{display:block;width:100%;height:100%;object-fit:cover;border-radius
     <div class="logo-zh" role="img" aria-label="舌戰江湖"><span class="logo-zh-ink"></span></div>
   </div>
   <div class="title-menu">
-    <button class="btn-primary" data-action="prep"><svg class="bicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l11 11M20 4L9 15M13 17l4-4M7 13l4 4M16 16l3.5 3.5M8 16l-3.5 3.5"/></svg><span class="bi"><span class="bi-en">BATTLE</span><span class="bi-zh">對戰</span></span></button>
-    <button class="btn-dark" data-action="howto"><svg class="bicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h11a2 2 0 0 1 0 4h-2v10a2 2 0 0 1-2 2H6a2 2 0 0 1 0-4h2V6a2 2 0 0 1 2-2M11 10h3M11 13h3"/></svg><span class="bi"><span class="bi-en">HOW TO PLAY</span><span class="bi-zh">玩法</span></span></button>
-    <button class="btn-dark" data-action="manage"><svg class="bicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5zM5 20.5A2.5 2.5 0 0 0 7.5 23H19M9 8h6M9 11h6"/></svg><span class="bi"><span class="bi-en">WORD LISTS</span><span class="bi-zh">詞表管理</span></span></button>
+    <button class="btn-primary" data-action="prep"><span class="bi"><span class="bi-en">BATTLE</span><span class="bi-zh">對戰</span></span></button>
+    <button class="btn-dark" data-action="howto"><span class="bi"><span class="bi-en">HOW TO PLAY</span><span class="bi-zh">玩法</span></span></button>
+    <button class="btn-dark" data-action="manage"><span class="bi"><span class="bi-en">WORD LISTS</span><span class="bi-zh">詞表管理</span></span></button>
   </div>
 </section>
 
@@ -666,7 +691,13 @@ img.portrait{display:block;width:100%;height:100%;object-fit:cover;border-radius
       <div class="list-grid" id="listGrid"></div>
     </div>
     <div class="panel">
-      <div class="step-title"><span class="bi l"><span class="bi-en">STEP 1 · GET READY</span><span class="bi-zh">備戰</span></span></div>
+      <div class="step-title"><span class="bi l"><span class="bi-en">BATTLE SETTINGS</span><span class="bi-zh">戰鬥設定</span></span></div>
+      <div class="two-col mode-row">
+        <div class="group"><h4><span class="bi l"><span class="bi-en">Opponent</span><span class="bi-zh">對手</span></span></h4>
+          <div class="seg" data-key="mode"><button data-v="pvp"><span class="bi"><span class="bi-en">👥 2 Players</span><span class="bi-zh">雙人對戰</span></span></button><button data-v="cpu"><span class="bi"><span class="bi-en">🤖 vs Computer</span><span class="bi-zh">挑戰電腦</span></span></button></div></div>
+        <div class="group cpu-group" id="cpuGroup"><h4><span class="bi l"><span class="bi-en">Computer level <small class="lvl-range">Easy → Hard</small></span><span class="bi-zh">電腦難度</span></span></h4>
+          <div class="seg cpu-seg" data-key="cpu"><button data-v="easy"><span class="bi"><span class="bi-en">Fresh from the Hut</span><span class="bi-zh">初出茅廬</span></span></button><button data-v="medium"><span class="bi"><span class="bi-en">Rising Blade</span><span class="bi-zh">嶄露頭角</span></span></button><button data-v="hard"><span class="bi"><span class="bi-en">Peak Master</span><span class="bi-zh">登峰造極</span></span></button></div></div>
+      </div>
       <div class="group"><h4><span class="bi l"><span class="bi-en">Question type</span><span class="bi-zh">題型</span></span></h4>
         <div class="seg qtype" data-key="qtype">
           <button data-v="fill"><span class="bi"><span class="bi-en">Fill-in-the-blank</span><span class="bi-zh">填充</span></span></button>
@@ -681,14 +712,12 @@ img.portrait{display:block;width:100%;height:100%;object-fit:cover;border-radius
       <div class="group"><h4><span class="bi l"><span class="bi-en">Time per question</span><span class="bi-zh">每題時間</span></span></h4>
         <div class="seg" data-key="time" id="timeSeg"></div>
       </div>
-      <div class="two-col">
+      <div class="opt-row">
         <div class="group"><h4><span class="bi l"><span class="bi-en">Damage per hit</span><span class="bi-zh">每擊傷害</span></span></h4><div class="seg" data-key="dmg" id="dmgSeg"></div></div>
         <div class="group"><h4><span class="bi l"><span class="bi-en">Wrong answer</span><span class="bi-zh">答錯懲罰</span></span></h4>
           <div class="seg" data-key="penalty"><button data-v="lockout"><span class="bi"><span class="bi-en">Lock out</span><span class="bi-zh">鎖定本題</span></span></button><button data-v="lockout_hp"><span class="bi"><span class="bi-en">Lock out + −1 HP</span><span class="bi-zh">鎖定 + 扣血</span></span></button></div></div>
-      </div>
-      <div class="two-col">
         <div class="group"><h4><span class="bi l"><span class="bi-en">Chinese hint</span><span class="bi-zh">中文提示</span></span></h4><div class="seg" data-key="zhHint"><button data-v="0"><span class="bi"><span class="bi-en">Off</span><span class="bi-zh">關</span></span></button><button data-v="1"><span class="bi"><span class="bi-en">On</span><span class="bi-zh">開</span></span></button></div></div>
-        <div class="group"><h4><span class="bi l"><span class="bi-en">Read the word aloud</span><span class="bi-zh">讀單詞</span></span></h4><div class="seg" data-key="speak"><button data-v="0"><span class="bi"><span class="bi-en">Off</span><span class="bi-zh">關</span></span></button><button data-v="1"><span class="bi"><span class="bi-en">On</span><span class="bi-zh">開</span></span></button></div></div>
+        <div class="group"><h4><span class="bi l"><span class="bi-en">Read aloud</span><span class="bi-zh">讀單詞</span></span></h4><div class="seg" data-key="speak"><button data-v="0"><span class="bi"><span class="bi-en">Off</span><span class="bi-zh">關</span></span></button><button data-v="1"><span class="bi"><span class="bi-en">On</span><span class="bi-zh">開</span></span></button></div></div>
       </div>
       <div class="summary-line" id="settingsSummary"></div>
     </div>
@@ -1063,6 +1092,14 @@ const CONFIG = {
   HIT_SOUND_VOLUME: 0.9,       // 0 to 1 – the recorded sound when a fighter is hit by an attack
   MUSIC_SCREENS: ['title', 'prep', 'manage', 'howto', 'select', 'vs', 'battle', 'victory'],  // screens where the music plays
   DEFAULT_NAMES: ['Player 1', 'Player 2'],
+  /* vs Computer: how often the computer answers correctly, and when it answers
+     (a fraction of the time limit; with "No limit", seconds instead). */
+  CPU_LEVELS: {
+    easy:   { en: 'Fresh from the Hut', zh: '初出茅廬', tier: 'Easy',   accuracy: 0.55, frac: [0.55, 0.92], secs: [7, 13] },
+    medium: { en: 'Rising Blade',       zh: '嶄露頭角', tier: 'Medium', accuracy: 0.75, frac: [0.35, 0.72], secs: [4.5, 9] },
+    hard:   { en: 'Peak Master',        zh: '登峰造極', tier: 'Hard',   accuracy: 0.92, frac: [0.18, 0.46], secs: [2.5, 5.5] }
+  },
+  CPU_LEVEL_ORDER: ['easy', 'medium', 'hard'],
   // Answer keys (KeyboardEvent.code values). Options 1–4.
   KEYS: {
     p1: ['KeyA', 'KeyS', 'KeyD', 'KeyF'],
@@ -1253,7 +1290,7 @@ const S = {
   myLists: [],                 // [{id, name, items:[...]}]
   trash: [],                   // deleted lists, newest first: [{id, name, items, t, deletedAt}] – can be restored
   currentListId: 'b-dse1',
-  settings: { qtype: CONFIG.DEFAULT_QTYPE, zhHint: false, speak: false },
+  settings: { qtype: CONFIG.DEFAULT_QTYPE, zhHint: false, speak: false, mode: 'pvp', cpu: 'medium' },
   battle: { hp: CONFIG.DEFAULT_HP, dmg: CONFIG.DEFAULT_DAMAGE, time: CONFIG.DEFAULT_TIME_LIMIT, penalty: CONFIG.DEFAULT_PENALTY },
   mute: false,
   names: CONFIG.DEFAULT_NAMES.slice()
@@ -1324,6 +1361,8 @@ const Store = {
         if (d.settings) {
           if (['fill', 'w2m', 'mixed'].includes(d.settings.qtype)) S.settings.qtype = d.settings.qtype;   // an old saved 'm2w' falls back to the default (mixed)
           S.settings.zhHint = !!d.settings.zhHint; S.settings.speak = !!d.settings.speak;
+          if (['pvp', 'cpu'].includes(d.settings.mode)) S.settings.mode = d.settings.mode;
+          if (CONFIG.CPU_LEVEL_ORDER.includes(d.settings.cpu)) S.settings.cpu = d.settings.cpu;
         }
         this.loadCommon(d);
       } else {
@@ -2313,6 +2352,7 @@ const Prep = {
       const b = e.target.closest('button[data-v]'); if (!b) return;
       const key = seg.dataset.key, v = b.dataset.v;
       if (key === 'qtype') S.settings.qtype = v;
+      else if (key === 'mode' || key === 'cpu') S.settings[key] = v;
       else if (key === 'zhHint' || key === 'speak') S.settings[key] = v === '1';
       else if (key === 'penalty') S.battle.penalty = v;
       else S.battle[key] = +v;
@@ -2408,8 +2448,9 @@ const Prep = {
       (this.tab !== 'builtin' ? `<div class="ltile new" data-new="1">＋ ${bi('New list', '新增詞表')}</div>` : '');
     }
     // segmented states
-    const val = { qtype: S.settings.qtype, hp: String(S.battle.hp), time: String(S.battle.time), dmg: String(S.battle.dmg), penalty: S.battle.penalty, zhHint: S.settings.zhHint ? '1' : '0', speak: S.settings.speak ? '1' : '0' };
+    const val = { mode: S.settings.mode, cpu: S.settings.cpu, qtype: S.settings.qtype, hp: String(S.battle.hp), time: String(S.battle.time), dmg: String(S.battle.dmg), penalty: S.battle.penalty, zhHint: S.settings.zhHint ? '1' : '0', speak: S.settings.speak ? '1' : '0' };
     $$('#screen-prep .seg').forEach(seg => $$('button[data-v]', seg).forEach(b => b.classList.toggle('on', b.dataset.v === val[seg.dataset.key])));
+    $('#cpuGroup').classList.toggle('off', S.settings.mode !== 'cpu');
     const preset = CONFIG.HP_PRESETS.some(p => p.hp === S.battle.hp);
     $('#hpStepper').classList.toggle('on', !preset);
     $('#hpInput').value = S.battle.hp;
@@ -2418,7 +2459,8 @@ const Prep = {
     $('#listNote').innerHTML = `“${esc(cur.name)}”: <b>${items.length}</b> words · <b>${blank}</b> can make fill-in-the-blank questions · <b>${zh}</b> have Chinese meanings.`;
     // summary + ready state
     const b = S.battle, hits = Math.ceil(b.hp / b.dmg);
-    $('#settingsSummary').innerHTML = `${b.hp} HP each · ${b.dmg} damage per hit · about ${hits} correct answer${hits === 1 ? '' : 's'} to win
+    const lvl = CONFIG.CPU_LEVELS[S.settings.cpu];
+    $('#settingsSummary').innerHTML = (S.settings.mode === 'cpu' ? `vs Computer: ${lvl.en}<span class="zh-aid">${lvl.zh}</span> · ` : '') + `${b.hp} HP each · ${b.dmg} damage per hit · about ${hits} correct answer${hits === 1 ? '' : 's'} to win
       <small>${b.time ? b.time + ' seconds per question' : 'No time limit'} · Wrong answer: ${b.penalty === 'lockout' ? 'locked out for that question' : 'locked out and lose ' + CONFIG.WRONG_HP_PENALTY + ' HP'} · ${CONFIG.SPECIAL_STREAK} right in a row = special attack (${Math.max(CONFIG.SPECIAL_DAMAGE, b.dmg + 1)} HP)</small>`;
     const r = checkReady();
     const m = $('#prepReady'); if (!m.dataset.toast) m.textContent = (r.ok ? '✔ ' : '⚠ ') + r.msg; m.className = 'ready-msg ' + (r.ok ? 'good' : 'bad');
@@ -2593,14 +2635,14 @@ const Select = {
         <div class="banner" id="ban${p}"></div>
         <div class="sel-grid" id="grid${p}">${head}${rows}</div>
         <div class="sel-bottom">
-          <input class="name-input" id="name${p}" maxlength="16" placeholder="Name (optional) 名字" aria-label="Player ${p} name">
+          <input class="name-input" id="name${p}" maxlength="16" placeholder="Name (optional) 名字" aria-label="Player ${p} name">${p === 2 ? '<div class="cpu-tag" id="cpuTag2"></div>' : ''}
           <button class="btn-dark small" id="rand${p}">${bi('RANDOM', '隨機')}</button>
           <button class="${p === 1 ? 'btn-red' : 'btn-blue'} small" id="ready${p}">${bi('READY', '準備')}</button>
         </div>
         <div class="sel-keys">${p === 1 ? keysHTML([k.up, k.down], 1) + ' male / female<span class="zh-aid">男/女</span> · ' + keysHTML([k.left, k.right], 1) + ' style<span class="zh-aid">招式</span> · ' + keysHTML([k.ready], 1) + ' ready<span class="zh-aid">準備</span>'
           : '<span class="k p2">↑</span><span class="k p2">↓</span> male / female<span class="zh-aid">男/女</span> · <span class="k p2">←</span><span class="k p2">→</span> style<span class="zh-aid">招式</span> · <span class="k p2">Enter</span> ready<span class="zh-aid">準備</span>'}</div>`;
-      $('#grid' + p).onclick = e => { const t = e.target.closest('.thumb'); if (t && !this.ready[p]) { this.cur[p] = +t.dataset.i; SFX.move(); this.render(); } };
-      $('#rand' + p).onclick = () => { if (this.ready[p]) return; let i; do { i = Math.floor(Math.random() * FIGHTERS.length); } while (i === this.cur[p]); this.cur[p] = i; SFX.move(); this.render(); };
+      $('#grid' + p).onclick = e => { const t = e.target.closest('.thumb'); if (t && (!this.ready[p] || (p === 2 && isCPU()))) { this.cur[p] = +t.dataset.i; SFX.move(); this.render(); } };
+      $('#rand' + p).onclick = () => { if (this.ready[p] && !(p === 2 && isCPU())) return; let i; do { i = Math.floor(Math.random() * FIGHTERS.length); } while (i === this.cur[p]); this.cur[p] = i; SFX.move(); this.render(); };
       $('#ready' + p).onclick = () => this.toggleReady(p);
       const inp = $('#name' + p);
       inp.oninput = () => { S.names[p - 1] = inp.value.trim().slice(0, 16) || CONFIG.DEFAULT_NAMES[p - 1]; Store.save(); };
@@ -2609,8 +2651,13 @@ const Select = {
   },
   open() {
     clearTimeout(this.startTimer);
-    this.ready = [null, false, false];
+    const cpu = isCPU();
+    this.ready = [null, false, cpu];
+    if (cpu) this.cur[2] = Math.floor(Math.random() * FIGHTERS.length);   // the computer picks a random fighter (you can change it)
     [1, 2].forEach(p => { const n = S.names[p - 1]; $('#name' + p).value = (n && n !== CONFIG.DEFAULT_NAMES[p - 1]) ? n : ''; });
+    $('#selP2').classList.toggle('cpu', cpu);
+    const L = cpuLevel();
+    $('#cpuTag2').innerHTML = `🤖 COMPUTER · ${esc(L.en)}<span class="zh-aid">${esc(L.zh)}</span>`;
     this.render();
   },
   alt(p) { return p === 2 && this.cur[1] === this.cur[2]; },
@@ -2618,7 +2665,7 @@ const Select = {
     [1, 2].forEach(p => {
       const f = FIGHTERS[this.cur[p]], el = ELEMENTS[f.element], g = GENDERS[f.gender];
       $('#ban' + p).innerHTML = `<div class="ban-text">
-          <div class="ban-p">P${p}</div>
+          <div class="ban-p">${p === 2 && isCPU() ? 'CPU' : 'P' + p}</div>
           <div class="ban-name"><span class="ban-en">${esc(f.en.toUpperCase())}</span><span class="ban-zhn">${esc(f.zh)}</span></div>
           <div class="ban-title">${esc(f.title.en.toUpperCase())} · <span class="el-badge" style="background:#e8e2f8;vertical-align:middle">${g.en}<span class="ez">${g.zh}</span></span> <span class="el-badge" style="background:${el.color};vertical-align:middle"><span class="ez">${el.zh}</span>${el.en}</span></div>
           <div class="ban-quote">“${esc(f.quote.en)}”<br><span class="zh-q">${esc(f.quote.zh)}</span>${this.alt(p) ? '<br><span style="color:#9fd0ff">Mirror match — alternate colours!</span>' : ''}</div>
@@ -2627,7 +2674,7 @@ const Select = {
       $$('#grid' + p + ' .thumb').forEach(t => t.classList.toggle('cur', +t.dataset.i === this.cur[p]));
       $$('#grid' + p + ' .sg-row').forEach((r, ri) => r.classList.toggle('on', GENDER_ORDER[ri] === f.gender));
       $$('#grid' + p + ' .sg-col').forEach((c, ci) => c.classList.toggle('on', ELEMENT_ORDER[ci] === f.element));
-      $('#selP' + p).classList.toggle('is-ready', this.ready[p]);
+      $('#selP' + p).classList.toggle('is-ready', this.ready[p] && !(p === 2 && isCPU()));
       $('#ready' + p).innerHTML = this.ready[p] ? bi('CANCEL', '取消') : bi('READY', '準備');
     });
   },
@@ -2644,6 +2691,7 @@ const Select = {
     this.cur[p] = fighterAt(GENDER_ORDER[gi], ELEMENT_ORDER[ei]); SFX.move(); this.render();
   },
   toggleReady(p) {
+    if (p === 2 && isCPU()) return;
     this.ready[p] = !this.ready[p];
     this.ready[p] ? SFX.ready() : SFX.click();
     this.render();
@@ -2653,12 +2701,35 @@ const Select = {
   onKey(e) {
     for (const p of [1, 2]) {
       const k = CONFIG.SELECT_KEYS['p' + p];
+      if (p === 2 && isCPU()) {   // one player: the arrow keys and Enter also work for Player 1
+        for (const act of ['up', 'down', 'left', 'right']) if (e.code === k[act]) { e.preventDefault(); this.move(1, act); return; }
+        if (e.code === k.ready || e.code === 'NumpadEnter') { e.preventDefault(); if (!e.repeat) this.toggleReady(1); return; }
+        continue;
+      }
       for (const act of ['up', 'down', 'left', 'right']) if (e.code === k[act]) { e.preventDefault(); this.move(p, act); return; }
       if (e.code === k.ready || (p === 2 && e.code === 'NumpadEnter')) { e.preventDefault(); if (!e.repeat) this.toggleReady(p); return; }
     }
     if (e.code === 'Escape') navigate('prep');
   }
 };
+
+/* ---------------- vs COMPUTER ---------------- */
+const isCPU = () => S.settings.mode === 'cpu';
+const cpuLevel = () => CONFIG.CPU_LEVELS[S.settings.cpu] || CONFIG.CPU_LEVELS.medium;
+/* Name shown for a player: in vs Computer mode Player 2 is the computer */
+function playerName(p) {
+  if (p === 2 && isCPU()) return 'CPU · ' + cpuLevel().en;
+  return String(S.names[p - 1] || '').trim() || CONFIG.DEFAULT_NAMES[p - 1];
+}
+/* How the computer answers one question: right or wrong, and after how many ms */
+function cpuPlan(level, timeLimitSec, rnd = Math.random) {
+  const L = CONFIG.CPU_LEVELS[level] || CONFIG.CPU_LEVELS.medium;
+  const correct = rnd() < L.accuracy;
+  let ms;
+  if (timeLimitSec) ms = timeLimitSec * 1000 * (L.frac[0] + rnd() * (L.frac[1] - L.frac[0]));
+  else ms = 1000 * (L.secs[0] + rnd() * (L.secs[1] - L.secs[0]));
+  return { correct, ms: Math.max(CONFIG.INPUT_GRACE_MS + 400, Math.round(ms)) };
+}
 
 /* ---------------- VS SPLASH ---------------- */
 const VS = {
@@ -2669,7 +2740,7 @@ const VS = {
     [1, 2].forEach(p => {
       const f = FIGHTERS[Select.cur[p]];
       $('#vsF' + p).innerHTML = portraitHTML(f, Select.alt(p));
-      $('#vsN' + p).innerHTML = `<div class="pn" style="color:${p === 1 ? 'var(--p1b)' : 'var(--p2b)'}">${esc(S.names[p - 1])}</div><div class="fe">${esc(f.en)} · ${ELEMENTS[f.element].en}</div><div class="fz">${esc(f.zh)} · ${ELEMENTS[f.element].zh}</div>`;
+      $('#vsN' + p).innerHTML = `<div class="pn" style="color:${p === 1 ? 'var(--p1b)' : 'var(--p2b)'}">${esc(playerName(p))}</div><div class="fe">${esc(f.en)} · ${ELEMENTS[f.element].en}</div><div class="fz">${esc(f.zh)} · ${ELEMENTS[f.element].zh}</div>`;
     });
     $('#vsStage').innerHTML = `Stage: <b>${esc(st.en)}</b> <span class="zh">${esc(st.zh)}</span>`;
     UI.show('vs'); SFX.gong();
@@ -3333,7 +3404,7 @@ const Battle = {
   buildPanels() {
     [1, 2].forEach(p => {
       $('#qp' + p).innerHTML = `
-        <div class="qp-head"><span class="qp-tag">P${p}</span><span class="qp-type"></span>
+        <div class="qp-head"><span class="qp-tag">P${p}</span><span class="qp-type"></span><span class="qp-think">thinking<i>.</i><i>.</i><i>.</i></span>
           <div class="qp-timer"><span class="qp-time"></span><div class="qp-bar"><i></i></div></div></div>
         <div class="qp-text"></div>
         <div class="qp-hint"></div>
@@ -3348,7 +3419,7 @@ const Battle = {
     const b = S.battle;
     this.cfg = { hp: clamp(b.hp, CONFIG.HP_MIN, CONFIG.HP_MAX), dmg: Math.max(1, b.dmg), time: b.time, penalty: b.penalty };
     for (const p of [1, 2]) {
-      this.P[p] = { name: String(S.names[p - 1] || '').trim() || CONFIG.DEFAULT_NAMES[p - 1], fighter: FIGHTERS[Select.cur[p]], alt: Select.alt(p),
+      this.P[p] = { name: playerName(p), cpu: p === 2 && isCPU(), fighter: FIGHTERS[Select.cur[p]], alt: Select.alt(p),
         hp: this.cfg.hp, max: this.cfg.hp, correct: 0, wrong: 0, times: [], combo: 0, maxCombo: 0, streak: 0, specials: 0 };
     }
     this.review = new Map(); this.qNum = 0; this.q = null; this.locked = [false, false, false];
@@ -3371,7 +3442,8 @@ const Battle = {
       $('#lockx' + p).classList.remove('show');
       this.updateHP(p, true); this.updatePips(p); this.poseTok[p] = 0;
       const qp = $('#qp' + p);
-      qp.className = 'qp p' + p;
+      qp.className = 'qp p' + p + (P.cpu ? ' cpu' : '');
+      qp.querySelector('.qp-tag').textContent = P.cpu ? 'CPU' : 'P' + p;
       qp.querySelector('.qp-type').innerHTML = 'GET READY <span class="zh">準備</span>';
       qp.querySelector('.qp-text').innerHTML = '<span class="waiting">Get ready…<span class="zh-aid">準備…</span></span>';
       qp.querySelector('.qp-hint').textContent = '';
@@ -3460,7 +3532,7 @@ const Battle = {
     // both players get the identical question and option order
     for (const p of [1, 2]) {
       const qp = $('#qp' + p), keys = CONFIG.KEYS['p' + p];
-      qp.className = 'qp p' + p;
+      qp.className = 'qp p' + p + (this.P[p].cpu ? ' cpu thinking' : '');
       qp.querySelector('.qp-type').innerHTML = q.label;
       qp.querySelector('.qp-text').innerHTML = q.html;
       qp.querySelector('.qp-hint').textContent = q.hint ? 'Hint (提示): ' + q.hint : '';
@@ -3475,6 +3547,19 @@ const Battle = {
     }
     $('#announce').innerHTML = '';
     this.phase = 'question'; this.qStart = Clock.t;
+    if (this.P[2].cpu) this.cpuTurn();
+  },
+
+  /* vs Computer: plan the computer's answer for this question */
+  cpuTurn() {
+    const q = this.q, n = this.qNum, plan = cpuPlan(S.settings.cpu, this.cfg.time);
+    later(plan.ms, () => {
+      if (this.phase !== 'question' || this.qNum !== n || this.locked[2] || this.q !== q) return;
+      $('#qp2').classList.remove('thinking');
+      let i = q.correct;
+      if (!plan.correct) { const wrong = q.options.map((_, k) => k).filter(k => k !== q.correct); i = wrong[Math.floor(Math.random() * wrong.length)]; }
+      this.answer(2, i, true);
+    });
   },
 
   /* The countdown in the HUD's ink disc ('∞' when there is no time limit) */
@@ -3499,8 +3584,9 @@ const Battle = {
   },
 
   /* A player answers option i */
-  answer(p, i) {
+  answer(p, i, fromCPU = false) {
     if (this.phase !== 'question' || Clock.paused || this.locked[p]) return;
+    if (this.P[p].cpu && !fromCPU) return;   // nobody can answer for the computer
     if (Clock.t - this.qStart < CONFIG.INPUT_GRACE_MS) return;
     const q = this.q; if (!q || i < 0 || i >= q.options.length) return;
     const P = this.P[p], o = this.P[3 - p], dt = Clock.t - this.qStart;
@@ -3539,7 +3625,7 @@ const Battle = {
   /* Highlight the correct answer in both panels (and read the word aloud if switched on) */
   reveal() {
     for (const p of [1, 2]) {
-      const qp = $('#qp' + p); qp.classList.add('revealed');
+      const qp = $('#qp' + p); qp.classList.add('revealed'); qp.classList.remove('thinking');
       qp.querySelector('.qp-opts').classList.add('inactive');
       $$('.qopt', qp).forEach((el, i) => { el.classList.toggle('correct', i === this.q.correct); el.classList.toggle('dim', i !== this.q.correct); });
     }
@@ -3637,7 +3723,7 @@ const Battle = {
     if (Clock.paused || e.repeat) return;                 // ignore held keys
     const i1 = CONFIG.KEYS.p1.indexOf(e.code), i2 = CONFIG.KEYS.p2.indexOf(e.code);
     if (i1 >= 0) { e.preventDefault(); this.answer(1, i1); }
-    else if (i2 >= 0) { e.preventDefault(); this.answer(2, i2); }
+    else if (i2 >= 0) { e.preventDefault(); this.answer(this.P[2] && this.P[2].cpu ? 1 : 2, i2); }   // vs Computer: either set of keys answers for Player 1
   }
 };
 
@@ -3774,6 +3860,12 @@ happy | adj | feeling pleasure | Everyone looked happily at the cake.`);
   // roster: exactly one fighter for every gender × element
   if (FIGHTERS.length !== 10) problems.push('roster should have 10 fighters');
   GENDER_ORDER.forEach(g => ELEMENT_ORDER.forEach(e => { if (FIGHTERS.filter(f => f.gender === g && f.element === e).length !== 1) problems.push(`need exactly one ${g} ${e} fighter`); }));
+  // vs Computer: every level exists, answers inside the time limit, and harder levels are more accurate and faster
+  CONFIG.CPU_LEVEL_ORDER.forEach(k => { if (!CONFIG.CPU_LEVELS[k]) problems.push('missing CPU level ' + k); });
+  for (const k of CONFIG.CPU_LEVEL_ORDER) for (let t = 0; t < 200; t++) { const pl = cpuPlan(k, 10); if (pl.ms < CONFIG.INPUT_GRACE_MS || pl.ms > 10000) { problems.push('CPU answer time out of range: ' + k); break; } }
+  const accs = CONFIG.CPU_LEVEL_ORDER.map(k => CONFIG.CPU_LEVELS[k].accuracy), fr = CONFIG.CPU_LEVEL_ORDER.map(k => CONFIG.CPU_LEVELS[k].frac[1]);
+  if (!(accs[0] < accs[1] && accs[1] < accs[2])) problems.push('CPU accuracy should rise with level');
+  if (!(fr[0] > fr[1] && fr[1] > fr[2])) problems.push('CPU speed should rise with level');
   QGen.override = null; S.settings.qtype = savedQ;
   return problems.length ? problems : 'ALL TESTS PASSED';
 }
