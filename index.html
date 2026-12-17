@@ -40,7 +40,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-2;
   background:radial-gradient(ellipse at 50% 118%,rgba(160,20,32,.55) 0%,transparent 55%),radial-gradient(ellipse at 50% -15%,rgba(70,80,170,.35),transparent 60%),linear-gradient(#0b0c20,#0e0818)}
 body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:var(--noise);opacity:.28;mix-blend-mode:overlay}
 input,textarea,select{user-select:text;-webkit-user-select:text;font-family:var(--f-plain)}
-button{font-family:inherit;color:inherit}
+button{font-family:var(--f-body);color:inherit}
 
 /* ---------- screens ---------- */
 .screen{position:fixed;inset:0;display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:clamp(10px,1.6vw,28px)}
@@ -86,7 +86,7 @@ button:disabled{filter:grayscale(1) brightness(.55)!important;cursor:not-allowed
 .bi.l{align-items:flex-start;text-align:left}
 .bi.r{align-items:flex-end;text-align:right}
 .bi-zh{font-family:var(--f-zh);font-size:.58em;font-weight:400;font-style:normal;letter-spacing:.04em;opacity:.88;text-transform:none}
-.btn-primary .bi-en,.btn-dark .bi-en,.btn-red .bi-en,.btn-blue .bi-en{font-family:var(--f-title);font-weight:400;letter-spacing:.06em}
+.btn-primary .bi-en,.btn-dark .bi-en,.btn-red .bi-en,.btn-blue .bi-en{font-family:var(--f-body);font-weight:400;letter-spacing:.03em}
 /* inline Chinese aid after English text (tables, hints, running text) */
 .zh-aid{font-family:var(--f-zh);font-size:.74em;font-weight:400;font-style:normal;opacity:.85;margin-left:.35em;letter-spacing:.02em}
 .en-s{font-family:var(--f-title);font-weight:400;letter-spacing:.06em;font-size:.72em;opacity:.85}
